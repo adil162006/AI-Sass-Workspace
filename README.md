@@ -1,73 +1,68 @@
-<p align="center">
-  <img src="public/banner.png" alt="AI Saas Workspace" width="100%" />
-</p>
+<div align="center">
+  <img src="./public/banner.png" alt="AI SaaS Workspace dashboard" width="100%" />
 
-# AI Saas Workspace
+# AI SaaS Workspace
 
-A full-stack AI SaaS starter built for real product workflows — not a toy chatbot demo.
+An all-in-one workspace for organizing AI conversations, reusable prompts, and subscriptions.
 
-Users get workspaces to separate contexts, streaming AI conversations that persist, a reusable prompt library, profile settings, and Stripe-powered plans with message credits. If you landed here from the YouTube course, this is the repository you clone and build along with.
+[Live demo](https://ai-sass-workspace.vercel.app) · [Getting started](#getting-started)
 
-**Live demo:** [ai-sass-workspace.vercel.app](https://ai-sass-workspace.vercel.app)
+</div>
 
----
+## Overview
 
-## What you get
+AI SaaS Workspace is a full-stack web application for keeping AI-assisted work structured and easy to revisit. It combines authenticated workspaces, persistent chat sessions, a prompt library, profile management, and Stripe subscription plans in one responsive Next.js experience.
 
-This project walks through a complete SaaS vertical slice:
+## Features
 
-- Email + Google authentication with protected routes
-- Multi-workspace organization
-- Streaming chat with markdown and syntax-highlighted code blocks
-- Message history saved per chat
-- Prompt library with categories, favorites, and insert-into-chat
-- Profile updates and avatar uploads
-- Stripe checkout, plan upgrades, and credit limits
-- Unit tests around core business logic
+- **Organized workspaces** - Separate conversations and projects by workspace.
+- **Persistent AI chat** - Stream responses from Groq and save conversation history.
+- **Rich responses** - Render Markdown and syntax-highlighted code blocks.
+- **Prompt library** - Categorize, favorite, and reuse prompts.
+- **Account management** - Update profile details and avatar images.
+- **Subscription plans** - Handle Stripe checkout, upgrades, and message credits.
+- **Authentication** - Sign in with email or Google through Supabase.
+- **Responsive interface** - Use the dashboard across desktop and mobile layouts.
 
-The goal is simple: ship something that feels like a real product, built in the right order.
+## Built with
 
----
-
-## Tech stack
-
-| Layer | Choice |
+| Category | Technology |
 | --- | --- |
-| App | Next.js 16 (App Router), TypeScript, React 19 |
-| UI | Tailwind CSS, shadcn/ui |
-| Auth & storage | Supabase Auth, Supabase Storage |
-| Database | PostgreSQL + Drizzle ORM |
+| Framework | Next.js 16, React 19, TypeScript |
+| Styling | Tailwind CSS, shadcn/ui |
+| Database | PostgreSQL, Drizzle ORM |
+| Authentication | Supabase Auth |
+| Storage | Supabase Storage |
+| AI | Groq |
 | Payments | Stripe |
-| AI | Groq (`llama-3.1-8b-instant`) |
-| Testing | Jest, Testing Library, jsdom |
-| Deploy | Vercel |
-
----
+| Testing | Jest, Testing Library |
+| Deployment | Vercel |
 
 ## Getting started
 
-### Prerequisites
+### Requirements
 
-- Node.js 20+
-- A Supabase project
-- A Stripe account (test mode is fine)
-- A Groq API key
+- Node.js 20 or newer
+- npm
+- Supabase project
+- Groq API key
+- Stripe account for billing features
 
-### Install
+### Installation
 
 ```bash
-git clone https://github.com/<your-username>/saas-workspace.git
-cd saas-workspace
 npm install
 ```
 
-### Environment
+### Environment variables
+
+Create a local environment file:
 
 ```bash
 cp .env.example .env
 ```
 
-Fill in:
+Add the required service credentials:
 
 ```env
 NEXT_PUBLIC_SUPABASE_URL=
@@ -83,22 +78,22 @@ GROQ_API_KEY=
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 ```
 
-`NEXT_PUBLIC_APP_URL` should match the URL you are running on. Locally that is `http://localhost:3000`. In production, set it to your Vercel domain **without** a trailing slash.
+In the Supabase dashboard, set the application URL and redirect URL:
 
-Also configure Supabase Auth:
+- **Site URL:** `http://localhost:3000`
+- **Redirect URL:** `http://localhost:3000/auth/callback`
 
-- **Site URL** → your app URL
-- **Redirect URLs** → `http://localhost:3000/auth/callback` (and your production callback URL when deployed)
+Use the corresponding production URLs after deployment.
 
-### Database
+### Database setup
 
-Push the Drizzle schema to your Postgres database:
+Push the Drizzle schema to your PostgreSQL database:
 
 ```bash
 npm run db:push
 ```
 
-### Run the app
+### Run locally
 
 ```bash
 npm run dev
@@ -106,97 +101,46 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
----
+## Scripts
 
-## Testing
-
-This repo includes automated tests for the pieces that are easy to break and expensive to debug by hand: validation schemas, Stripe helpers, plan mapping, credits logic, and shared constants.
-
-Stack:
-
-- **Jest** as the test runner
-- **Testing Library** for DOM-related setup
-- **jsdom** as the test environment
-- **next/jest** so Next.js path aliases and transforms work out of the box
-
-Useful commands:
-
-```bash
-npm run test              # run the full suite once
-npm run test:watch        # re-run on file changes
-npm run test:coverage     # coverage report
-```
-
-Tests live next to the code they cover, for example:
-
-```text
-src/lib/validation/auth.test.ts
-src/lib/validation/profile.test.ts
-src/lib/stripe/plans.test.ts
-src/lib/stripe/utils.test.ts
-src/lib/subscription/credits.test.ts
-src/constants/index.test.ts
-```
-
-When you follow the course, treat tests as part of the feature — not an optional afterthought. If you change billing, credits, or validation rules, run the suite before moving on.
-
----
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Create an optimized production build |
+| `npm run start` | Run the production server |
+| `npm run lint` | Run ESLint |
+| `npm run test` | Run the Jest test suite |
+| `npm run test:watch` | Run tests in watch mode |
+| `npm run test:coverage` | Generate a coverage report |
+| `npm run db:generate` | Generate Drizzle migrations |
+| `npm run db:push` | Push the schema to PostgreSQL |
 
 ## Project structure
 
 ```text
 src/
-  app/                  # routes, pages, API handlers
-    (dashboard)/        # authenticated product UI
-    (landing)/          # marketing site
-    api/chat/           # streaming chat endpoint
-    auth/               # login, signup, callback, password flows
-  components/           # shared UI + dashboard components
-  lib/
-    actions/            # server actions
-    db/                 # Drizzle client + schema
-    stripe/             # Stripe client, plans, sync helpers
-    subscription/       # credit consumption logic
-    supabase/           # browser + server clients
-    validation/         # Zod schemas
-  constants/            # app-wide constants
+├── app/
+│   ├── (dashboard)/  # Authenticated workspace interface
+│   ├── (landing)/    # Public landing page
+│   ├── api/          # Server API routes
+│   └── auth/         # Authentication flows
+├── components/       # Reusable UI components
+├── constants/        # Shared application constants
+└── lib/
+    ├── actions/      # Server actions
+    ├── db/           # Database schema and client
+    ├── stripe/       # Billing integration
+    ├── subscription/ # Credit and plan logic
+    ├── supabase/     # Supabase clients
+    └── validation/   # Form and data validation
 ```
 
----
+## Deployment
 
-## Scripts
+The application can be deployed to Vercel:
 
-```bash
-npm run dev           # development server
-npm run build         # production build
-npm run start         # serve production build
-npm run lint          # ESLint
-npm run test          # Jest
-npm run test:watch    # Jest watch mode
-npm run test:coverage # Jest coverage
-npm run db:generate   # generate Drizzle migrations
-npm run db:push       # push schema to the database
-```
-
----
-
-## Deploying to Vercel
-
-1. Push the repo to GitHub and import it in Vercel.
-2. Add the same environment variables from `.env.example`.
-3. Set `NEXT_PUBLIC_APP_URL` to your production URL.
-4. Update Supabase Site URL + Redirect URLs to the Vercel domain.
-5. Deploy.
-
----
-
-## Course note
-
-This repository is the companion codebase for the YouTube build. Clone it, set up your own keys, and follow each lesson against this project. Keep your `.env` private — never commit secrets.
-
-If something breaks after a lesson, start with:
-
-1. Environment variables
-2. Supabase redirect URLs
-3. `npm run db:push`
-4. `npm run test`
+1. Import the repository in Vercel.
+2. Add the environment variables listed above.
+3. Set `NEXT_PUBLIC_APP_URL` to the production domain.
+4. Update the Supabase Site URL and redirect URL.
+5. Configure Stripe products, prices, and webhook settings for production billing.
